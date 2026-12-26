@@ -107,8 +107,13 @@ function midResult(side,wait){
  const entry=wait
  ? "Enter trade after these conditions are met on the 30-minute chart:<br>1. Wait for one "+(buy?"green":"red")+" candle.<br>2. Wait for one "+(buy?"red":"green")+" candle to follow.<br>3. Enter after the "+(buy?"red":"green")+" candle closes."
  : "Enter off the close of the 30-minute candle. No additional candle confirmation required.";
+ const exit=wait
+ ? "Exit immediately if price moves 200 MNQ points against the trade from entry ("+(buy?"falls":"rises")+" 200 points). No candle-close confirmation required."
+ : "Next 30-minute candle closes "+(buy?"red":"green");
+ const notes=wait?"Target price calculation requires confirmation.":"Target price calculation and protective stop require confirmation.";
+ const warning=wait?"Manual exit rule only; no automatic stop order is placed. Verify market conditions before trading.":"Protective stop not defined. Verify market conditions before trading.";
  page("TUESDAY–THURSDAY • 8:30 AM • 30-MIN CHART",'<span class="'+(buy?"buy":"sell")+'">ENTER TRADE AS A '+(buy?"BUY":"SELL")+'</span>',
- '<div class="result"><p><b>Entry:</b> '+entry+'</p><p><b>Take profit:</b> High minus low of the 8 AM 30-minute candle, measured in MNQ points</p><p><b>Exit:</b> Next 30-minute candle closes '+(buy?"red":"green")+'</p><p>Target price calculation and protective stop require confirmation.</p></div><small>Protective stop not defined. Verify market conditions before trading.</small>');
+ '<div class="result"><p><b>Entry:</b> '+entry+'</p><p><b>Take profit:</b> High minus low of the 8 AM 30-minute candle, measured in MNQ points</p><p><b>Exit:</b> '+exit+'</p><p>'+notes+'</p></div><small>'+warning+'</small>');
 }
 function friday(){
  page("FRIDAY • 8:30 AM RT • 30-MINUTE CHART",
