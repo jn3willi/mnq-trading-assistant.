@@ -87,43 +87,28 @@ function mondayWeekend(){
  ]));
 }
 function midweek(){
- page("TUESDAY–THURSDAY • 7 AM • 1-HOUR CHART",
+ page("TUESDAY–THURSDAY • 8:30 AM • 30-MIN CHART",
  "MACD / OBV aligned. Which direction?",
  buttons([
- ["↑ Both Up","go(()=>ccl('up'))"],
- ["↓ Both Down","go(()=>ccl('down'))"]
+ ["↑ Both Up","go(()=>midCCI('up'))"],
+ ["↓ Both Down","go(()=>midCCI('down'))"]
  ]));
 }
-function ccl(dir){
- page("7 AM • CCL EXTREME CHECK",
- "Is CCL above +200 or below −200?",
+function midCCI(dir){
+ page("TUESDAY–THURSDAY • 8:30 AM • 30-MIN CHART",
+ dir==="up"?"Is CCI above 100?":"Is CCI below −100?",
  buttons([
- ["YES — Extreme","go(()=>midResult(dir==='up'?'SELL SHORT':'BUY','At 8:30 AM RT'))"],
- ["NO — Not extreme","go(mid830)"]
+ ["Yes",dir==="up"?"go(()=>midResult('SELL SHORT',true))":"go(()=>midResult('BUY',true))"],
+ ["No",dir==="up"?"go(()=>midResult('BUY',false))":"go(()=>midResult('SELL SHORT',false))"]
  ]));
 }
-function midResult(side,entry){
- result(side,entry,
- "High minus low of the 8 AM 30-minute candle, measured in MNQ points",
- side==="BUY"?"Next 30-minute candle closes red":"Next 30-minute candle closes green",
- "Target price calculation and protective stop require confirmation.");
-}
-function mid830(){
- page("TUESDAY–THURSDAY • 8:30 AM RT",
- "What is MACD / OBV orientation?",
- buttons([
- ["↑ Both Up","go(()=>midResult('BUY','8:30 AM RT; exact entry trigger to confirm'))"],
- ["↓ Both Down","go(()=>midResult('SELL SHORT','8:30 AM RT'))"],
- ["↔ Opposite","go(midNextCandle)"]
- ]));
-}
-function midNextCandle(){
- page("MIDWEEK • OPPOSITE BRANCH",
- "Wait for the next 30-minute candle to close. What color is it?",
- buttons([
- ["Green","go(()=>midResult('BUY','At the close of the completed green 30-minute candle'))"],
- ["Red","go(()=>midResult('SELL SHORT','At the close of the completed red 30-minute candle'))"]
- ]));
+function midResult(side,wait){
+ const buy=side==="BUY";
+ const entry=wait
+ ? "Enter trade after these conditions are met on the 30-minute chart:<br>1. Wait for one "+(buy?"green":"red")+" candle.<br>2. Wait for one "+(buy?"red":"green")+" candle to follow.<br>3. Enter after the "+(buy?"red":"green")+" candle closes."
+ : "Enter off the close of the 30-minute candle. No additional candle confirmation required.";
+ page("TUESDAY–THURSDAY • 8:30 AM • 30-MIN CHART",'<span class="'+(buy?"buy":"sell")+'">ENTER TRADE AS A '+(buy?"BUY":"SELL")+'</span>',
+ '<div class="result"><p><b>Entry:</b> '+entry+'</p><p><b>Take profit:</b> High minus low of the 8 AM 30-minute candle, measured in MNQ points</p><p><b>Exit:</b> Next 30-minute candle closes '+(buy?"red":"green")+'</p><p>Target price calculation and protective stop require confirmation.</p></div><small>Protective stop not defined. Verify market conditions before trading.</small>');
 }
 function friday(){
  page("FRIDAY • 8:30 AM RT • 30-MINUTE CHART",
